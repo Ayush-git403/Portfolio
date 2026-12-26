@@ -51,3 +51,10 @@ button[aria-pressed=true]{background:linear-gradient(90deg,#7c3aed,#db2777);colo
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.reveal{opacity:1;translate:0;scale:1}html{scroll-behavior:auto}}
 .chips{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;padding:0;margin:1rem 0 0}
 .chips li{padding:.1rem .7rem;border-radius:99px;border:1px solid hsl(var(--h) 80% 60% /.6);background:hsl(var(--h) 80% 60% /.14);font-size:.85rem}
+
+/* glowing name: white in dark theme, ink with a violet glow in light */
+header h1{background:none;color:var(--fg);animation:pop .7s backwards,glow 3s ease-in-out 1s infinite alternate;text-shadow:0 0 14px color-mix(in srgb,var(--v) 40%,transparent)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) header h1{color:#fff;text-shadow:0 0 14px rgba(255,255,255,.55)}}
+:root[data-theme=dark] header h1{color:#fff;text-shadow:0 0 14px rgba(255,255,255,.55)}
+@keyframes glow{to{filter:drop-shadow(0 0 16px color-mix(in srgb,currentColor 55%,transparent))}}
+.theme{position:fixed;z-index:10;top:calc(env(safe-area-inset-top,0px) + 1rem);right:1rem;width:2.75rem;height:2.75rem;padding:0;display:grid;place-items:center;border-radius:50%;background:var(--bg)}

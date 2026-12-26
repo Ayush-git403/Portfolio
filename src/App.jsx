@@ -25,15 +25,22 @@ export default function App() {
   const lc = useApi("/api/leetcode");
   const [tag, setTag] = useState("All");
   const projects = merge(gh.data?.repos).filter((p) => tag === "All" || p.stack.includes(tag));
+  const [dark, setDark] = useState(() => matchMedia("(prefers-color-scheme: dark)").matches);
   const toggle = () => {
-    const root = document.documentElement;
-    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-    root.dataset.theme = dark ? "light" : "dark";
+    document.documentElement.dataset.theme = dark ? "light" : "dark";
+    setDark(!dark);
   };
 
   return (
     <main>
       <div className="progress" />
+      <button className="theme" onClick={toggle} aria-label={dark ? "Switch to light theme" : "Switch to dark theme"} title={dark ? "Switch to light theme" : "Switch to dark theme"}>
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          {dark
+            ? <><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M5 19l1.5-1.5M17.5 6.5 19 5" /></>
+            : <path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z" />}
+        </svg>
+      </button>
       <div className="blobs" aria-hidden="true"><span /><span /><span /></div>
       <header>
         <h1>Ayushman Srivastava</h1>
@@ -43,7 +50,6 @@ export default function App() {
           <a href="#what">What I do</a><a href="#projects">Projects</a><a href="#github">GitHub</a><a href="#leetcode">LeetCode</a><a href="#about">Experience</a>
           <a href="mailto:ayushmansriv622@gmail.com">Email me</a>
           <a href="http://www.linkedin.com/in/ayushmaan-srivastava-344044326" {...link}>LinkedIn</a>
-          <button onClick={toggle}>Switch theme</button>
         </nav>
       </header>
 
