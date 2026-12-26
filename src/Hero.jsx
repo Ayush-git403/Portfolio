@@ -26,18 +26,9 @@ export default function Hero({ days }) {
           </div>
         </div>
         <div className="side">
-          <pre className="code">
-            <span className="dots"><i /><i /><i /></span>
-            <code>
-              <em>const</em> ayushman = {"{\n"}
-              {"  "}frontend: [<b>"React"</b>, <b>"Next.js"</b>],{"\n"}
-              {"  "}backend: [<b>"Node.js"</b>, <b>"Express"</b>],{"\n"}
-              {"  "}data: [<b>"PostgreSQL"</b>, <b>"MongoDB"</b>],{"\n"}
-              {"  "}cloud: [<b>"AWS"</b>, <b>"Docker"</b>],{"\n"}
-              {"  "}enjoys: <b>"system design"</b>,{"\n"}
-              {"};"}
-            </code>
-          </pre>
+          <p className="statement">Learning and building apps.</p>
+          <p className="with">Experience with</p>
+          <ul className="tech">{["React", "Java", "AWS"].map((t) => <li key={t}>{t}</li>)}</ul>
           <div className="stats">
             {total > 0 && <div><CountUp to={total} />contributions this year</div>}
             <div><CountUp to={2} />internships</div>
