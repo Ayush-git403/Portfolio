@@ -52,9 +52,24 @@ button[aria-pressed=true]{background:linear-gradient(90deg,#7c3aed,#db2777);colo
 .chips{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;padding:0;margin:1rem 0 0}
 .chips li{padding:.1rem .7rem;border-radius:99px;border:1px solid hsl(var(--h) 80% 60% /.6);background:hsl(var(--h) 80% 60% /.14);font-size:.85rem}
 
-/* glowing name: white in dark theme, ink with a violet glow in light */
-header h1{background:none;color:var(--fg);animation:pop .7s backwards,glow 3s ease-in-out 1s infinite alternate;text-shadow:0 0 14px color-mix(in srgb,var(--v) 40%,transparent)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) header h1{color:#fff;text-shadow:0 0 14px rgba(255,255,255,.55)}}
-:root[data-theme=dark] header h1{color:#fff;text-shadow:0 0 14px rgba(255,255,255,.55)}
-@keyframes glow{to{filter:drop-shadow(0 0 16px color-mix(in srgb,currentColor 55%,transparent))}}
+/* plain name: white in dark theme */
+header h1{background:none;color:var(--fg);animation:pop .7s backwards}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) header h1{color:#fff}}
+:root[data-theme=dark] header h1{color:#fff}
 .theme{position:fixed;z-index:10;top:calc(env(safe-area-inset-top,0px) + 1rem);right:1rem;width:2.75rem;height:2.75rem;padding:0;display:grid;place-items:center;border-radius:50%;background:var(--bg)}
+
+/* full width */
+main{max-width:none;padding:1.25rem clamp(1rem,5vw,6rem)}
+header{min-height:70vh;display:flex;flex-direction:column;justify-content:center}
+header h1{font-size:clamp(2.6rem,9vw,9rem)}
+.about{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr));gap:0 3rem;border-top:1px solid var(--ln)}
+.about section{border:0}
+#cal{--s:clamp(10px,calc((90vw - 6rem)/53 - 3px),24px);grid-template-columns:2rem;grid-template-rows:15px repeat(7,var(--s));grid-auto-columns:var(--s)}
+#cal i{width:var(--s);height:var(--s)}.leg i{width:12px;height:12px}
+
+/* slide in from the sides, then pop */
+.grid .reveal:nth-child(odd):not(.in),.about .reveal:nth-child(odd):not(.in){translate:-18vw 30px;scale:.85}
+.grid .reveal:nth-child(even):not(.in),.about .reveal:nth-child(even):not(.in){translate:18vw 30px;scale:.85}
+section#github:not(.in){translate:-18vw 0}
+section#leetcode:not(.in){translate:18vw 0}
+@media(prefers-reduced-motion:reduce){.reveal.reveal{translate:0;scale:1}}
