@@ -2,11 +2,11 @@ import { useState } from "react";
 import useApi from "./useApi.js";
 import curated from "./projects.js";
 import Calendar from "./Calendar.jsx";
-import { Reveal, CountUp, Typer } from "./motion.jsx";
+import { Reveal, CountUp } from "./motion.jsx";
 import WhatIDo from "./WhatIDo.jsx";
+import Hero from "./Hero.jsx";
 import About from "./About.jsx";
 
-const roles = ["real-time apps.", "REST APIs.", "LLM-powered features.", "full stack products."];
 const link = { target: "_blank", rel: "noopener" };
 
 function merge(repos) {
@@ -42,16 +42,7 @@ export default function App() {
         </svg>
       </button>
       <div className="blobs" aria-hidden="true"><span /><span /><span /></div>
-      <header>
-        <h1>Ayushman Srivastava</h1>
-        <p className="role">I build <Typer words={roles} /></p>
-        <p className="lead">Full stack developer and final-year B.Tech CSE student.</p>
-        <nav>
-          <a href="#what">What I do</a><a href="#projects">Projects</a><a href="#github">GitHub</a><a href="#leetcode">LeetCode</a><a href="#about">Experience</a>
-          <a href="mailto:ayushmansriv622@gmail.com">Email me</a>
-          <a href="http://www.linkedin.com/in/ayushmaan-srivastava-344044326" {...link}>LinkedIn</a>
-        </nav>
-      </header>
+      <Hero days={gh.data?.days} />
 
       <WhatIDo />
 
