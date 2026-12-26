@@ -1,5 +1,5 @@
 export default [
-['Krikbuzz Live','Krikbuzz-Live','Real-time cricket match centre with AI, fed by a ball-by-ball simulator over WebSockets.','TypeScript, React, Express, Postgres','https://krikbuzz-live-production-ebc3d2fc.up.railway.app'],
+['Krikbuzz Live','Krikbuzz-Live','Real-time cricket match centre with AI, fed by a ball-by-ball simulator over WebSockets.','TypeScript, React, Express, PostgreSQL','https://krikbuzz-live-production-ebc3d2fc.up.railway.app'],
 ['SkillMatch','SkillMatch','Job board and applicant tracker that scores resumes against job descriptions, with queued processing and RAG.','React, Express, PostgreSQL, pgvector, AWS, Docker','https://skill-match-liard.vercel.app'],
 ['CodeCollab','CodeCollab','Code editor in the browser with a terminal, running on WebContainers, with Claude integration.','React, Monaco, WebContainers, Node.js','https://code-collab-seven-lake.vercel.app'],
 ['MediConnect','MediConnect','Telehealth platform with appointments, payments, chat and video consultations.','MongoDB, Express, React, Socket.IO, WebRTC','https://medi-connect-ten-eosin.vercel.app'],

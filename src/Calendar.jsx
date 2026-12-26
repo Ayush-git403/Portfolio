@@ -30,7 +30,7 @@ export default function Calendar({ days }) {
           {months.map(({ m, col }) => <span className="t" key={col} style={{ gridRow: 1, gridColumn: col }}>{m}</span>)}
           {list.map((d, n) => (
             <i key={d.date} title={label(d)} onMouseEnter={() => setTip(label(d))} onClick={() => setTip(label(d))}
-              style={{ gridRow: ((n + off) % 7) + 2, gridColumn: Math.floor((n + off) / 7) + 2, ...color(d.level) }} />
+              style={{ gridRow: ((n + off) % 7) + 2, gridColumn: Math.floor((n + off) / 7) + 2, "--c": Math.floor((n + off) / 7), ...color(d.level) }} />
           ))}
         </div>
         <div className="leg">Less {[0, 1, 2, 3, 4].map((l) => <i key={l} style={color(l)} />)} More</div>
