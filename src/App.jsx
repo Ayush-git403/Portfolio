@@ -3,6 +3,7 @@ import useApi from "./useApi.js";
 import curated from "./projects.js";
 import Calendar from "./Calendar.jsx";
 import { Reveal, CountUp, Typer } from "./motion.jsx";
+import WhatIDo from "./WhatIDo.jsx";
 import About from "./About.jsx";
 
 const roles = ["real-time apps.", "REST APIs.", "LLM-powered features.", "full stack products."];
@@ -39,12 +40,14 @@ export default function App() {
         <p className="role">I build <Typer words={roles} /></p>
         <p className="lead">Full stack developer and final-year B.Tech CSE student.</p>
         <nav>
-          <a href="#projects">Projects</a><a href="#github">GitHub</a><a href="#leetcode">LeetCode</a><a href="#about">Experience</a>
+          <a href="#what">What I do</a><a href="#projects">Projects</a><a href="#github">GitHub</a><a href="#leetcode">LeetCode</a><a href="#about">Experience</a>
           <a href="mailto:ayushmansriv622@gmail.com">Email me</a>
           <a href="http://www.linkedin.com/in/ayushmaan-srivastava-344044326" {...link}>LinkedIn</a>
           <button onClick={toggle}>Switch theme</button>
         </nav>
       </header>
+
+      <WhatIDo />
 
       <section id="projects">
         <h2>Projects</h2>

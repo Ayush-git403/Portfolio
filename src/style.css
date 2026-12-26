@@ -49,3 +49,5 @@ button[aria-pressed=true]{background:linear-gradient(90deg,#7c3aed,#db2777);colo
 #github.in #cal i{animation:cell .5s backwards;animation-delay:calc(var(--c,0)*18ms)}
 @keyframes cell{from{opacity:0;transform:scale(0)}}#cal i:hover{transform:scale(1.7)}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.reveal{opacity:1;translate:0;scale:1}html{scroll-behavior:auto}}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;padding:0;margin:1rem 0 0}
+.chips li{padding:.1rem .7rem;border-radius:99px;border:1px solid hsl(var(--h) 80% 60% /.6);background:hsl(var(--h) 80% 60% /.14);font-size:.85rem}
